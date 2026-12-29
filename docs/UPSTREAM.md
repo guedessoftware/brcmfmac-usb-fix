@@ -3,7 +3,9 @@
 Avaliação em 2026-12-29: há uma falha real e reproduzida no hardware, com uma
 correção USB pequena e específica. É viável propor a melhoria aos mantenedores.
 A aceitação, a implementação final e o prazo dependem da revisão.
-Não houve envio a listas, abertura de issue ou publicação remota nesta etapa.
+O projeto experimental foi publicado em
+https://github.com/guedessoftware/brcmfmac-usb-fix. Os relatos às listas e a
+submissão dos patches upstream ainda não foram enviados.
 
 O processo oficial é identificar os responsáveis em MAINTAINERS e enviar os
 patches por e-mail, em texto simples, às listas do subsistema. A contribuição

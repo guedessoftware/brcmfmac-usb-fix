@@ -23,6 +23,10 @@ O pacote de fontes criado por `scripts/package.sh` também pode ser extraído
 em outro diretório para executar os testes offline. Relatos às listas do kernel
 permanecem rascunhos locais até a revisão e autorização de envio.
 
+O primeiro envio da branch main foi verificado no GitHub. O workflow de testes
+offline passou no commit `f7b0dd1f3a35f9d0d5fb1aa6c64a788ce250eee8`:
+https://github.com/guedessoftware/brcmfmac-usb-fix/actions/runs/52639537344.
+
 EP0 confirmou a configuração completa de 57 bytes; o boot confirmou a
 enumeração corrigida. A segunda correção WCC permitiu conexão e tráfego Wi-Fi
 após recarga e carregamento automático no reboot das 19:34. Antes de enviar
