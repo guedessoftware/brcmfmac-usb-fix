@@ -1,0 +1,5 @@
+[    3.747193] linux-pc kernel: Linux version 7.2.11-zen1-bcm43569-test1 (brcmfmac-usb-fix@test) (gcc (GCC) 16.2.1 20260810, GNU ld (GNU Binutils) 2.47) #1 ZEN SMP PREEMPT_DYNAMIC Mon Dec 28 16:39:23 -04 2026
+[  197.294674] linux-pc kernel: brcmfmac: brcmf_fwvid_request_module: mod=wcc: failed -512
+[  197.294702] linux-pc kernel: ieee80211 phy0: brcmf_attach: brcmf_fwvid_attach failed
+[  197.301019] linux-pc kernel: brcmfmac 2-3:1.0: probe with driver brcmfmac failed with error -512
+[  197.301257] linux-pc kernel: usbcore: registered new interface driver brcmfmac

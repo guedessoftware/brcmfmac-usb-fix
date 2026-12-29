@@ -1,0 +1,4 @@
+cdfc6f81f46b594701408d3101ac65a1566287c1dc9e979b13973f732ef78f60  build/diag/brcmfmac_usb_diag.ko
+c99d456ee59765721545258222fdf43fcebef2b297c4c2a84af35bb48f4e6c18  build/brcm80211/brcmfmac/brcmfmac.ko
+4d69fe6fe1d688ff0ae07e471226f7d467ea3136b37db1a74f2551ad640d1bc9  build/core/config.o
+962553e9ef6a6e6571d559108a32bec206887305af55a68359d196d1bc8685a2  build/test-kernel/objects/arch/x86/boot/bzImage

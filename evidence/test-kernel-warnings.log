@@ -1,0 +1,4 @@
+11568:drivers/scsi/qla4xxx/qla4xxx.o: warning: objtool: qla4xxx_isr_decode_mailbox+0x182: stack state mismatch: reg1[3]=-1+0 reg2[3]=-2-16
+12960:drivers/net/wireless/ath/ath11k/ath11k.o: warning: objtool: ath11k_mac_op_assign_vif_chanctx+0x66: stack state mismatch: reg1[13]=-1+0 reg2[13]=-2-32
+16959:drivers/hwmon/f71882fg.o: warning: objtool: f71882fg_update_device.isra.0+0x85e: stack state mismatch: reg1[13]=-1+0 reg2[13]=-2-16
+20239:drivers/platform/x86/intel/speed_select_if/isst_tpmi_core.o: warning: objtool: isst_if_def_ioctl+0x2f5: stack state mismatch: reg1[12]=-1+0 reg2[12]=-2-40

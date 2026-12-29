@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-29",
+  "action": "set corrected test kernel as persistent default",
+  "applied_by": "user, using sudo scripts/set-boot-default.sh",
+  "dropin_path": "/etc/default/grub.d/99-brcmfmac-usb-test.cfg",
+  "dropin_verified_read_only_by_agent": "# SPDX-License-Identifier: ISC\n# Kernel preference explicitly selected by the user; rollback: --stock.\nGRUB_TOP_LEVEL=\"/boot/vmlinuz-linux-zen-bcm43569-test\"\nGRUB_DEFAULT=0\nGRUB_SAVEDEFAULT=false\nGRUB_TIMEOUT_STYLE=menu\nGRUB_TIMEOUT=5\n",
+  "generated_menu_validation": "passed, as reported by user terminal output",
+  "generated_menu_privileged_read_by_agent": false,
+  "backup": "/var/lib/brcmfmac-usb-fix/grub-20261229-192646-PlJx9V",
+  "running_kernel": "7.2.11-zen1-bcm43569-test1",
+  "stock_kernel_retained": true,
+  "reboot_after_change": "not yet validated",
+  "UEFI_boot_order_changed": false,
+  "reboot_validation_update": {
+    "boot_started_local": "2026-12-29 19:34:15",
+    "automatic_wifi_initialization": "confirmed",
+    "evidence": "evidence/boot-auto-20261229/validation.json"
+  }
+}

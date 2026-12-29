@@ -1,0 +1,50 @@
+To: Arend van Spriel <arend.vanspriel@broadcom.com>
+Cc: linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev,
+ brcm80211-dev-list.pdl@broadcom.com, linux-usb@vger.kernel.org
+Subject: [RFC] brcmfmac: BCM43569 warm-runtime USB attach stalls loading WCC
+
+LOCAL DRAFT. Not sent. Candidate needs further error-path and regression validation.
+
+On Garuda with ZEN 7.2.11, a BCM43569/2 may remain in runtime USB personality
+0a5c:0bdc, bcdDevice 0001, across reboot. After locally working around a
+separate truncated SuperSpeed configuration read, USB enumeration succeeds.
+The synchronous runtime path leaves the USB interface unbound:
+
+  brcmf_fwvid_request_module: mod=wcc: failed -512
+  brcmf_attach: brcmf_fwvid_attach failed
+  brcmfmac 2-3:1.0: probe failed -512
+
+brcmfmac_wcc exists, is signed and eventually becomes live. The parent
+brcmfmac module is being initialized when usb_register probes this operational
+device. Because brcmf_usb_dlneeded is false, probe calls brcmf_attach
+synchronously. The firmware-vendor path requests brcmfmac-wcc synchronously,
+while that helper depends on the initializing brcmfmac module. The log and
+code indicate a circular module-loading wait.
+
+The firmware-download path already completes asynchronously. A local candidate
+moves only this COMING-module/runtime-device path to an ordinary kthread,
+retaining module/device references and the dev_init_done rendezvous. It avoids
+generic async-probe workers, which are unsuitable for this synchronous
+request_module dependency cycle.
+
+The module was compiled and signed for the separate test kernel. After explicit
+reload it created wlan0, and NetworkManager connected with IPv4, TX/RX traffic
+and zero TX/RX errors at the observation. A subsequent reboot also confirmed
+automatic attach: firmware initialized around 4.15 seconds after boot, and
+NetworkManager connected with IPv4 and zero interface TX/RX errors. Cold boot
+with loss of adapter power, suspend/resume and sustained throughput remain
+untested. No other adapter or built-in configuration was hardware-tested.
+
+This candidate is not a final submission. In particular, failure of kthread_run
+must reach the caller's resource-cleanup path; the local direct return does not
+establish that cleanup. The helper's reference-lifetime tests do not cover all
+caller-owned resources. Disconnect/unload races and scope also need review.
+
+The relevant usb.c matches mainline snapshot
+ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7 byte-for-byte, and fwvid.c still
+requests the vendor helper synchronously. Mainline was inspected as source
+only; reproduction and the live test used ZEN 7.2.11.
+
+Is deferring the already-operational USB attach the preferred direction, or
+should vendor helper loading be arranged elsewhere before USB registration?
+Sanitized descriptors, failure logs and test details are available for review.

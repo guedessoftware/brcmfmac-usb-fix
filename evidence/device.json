@@ -1,0 +1,14 @@
+{
+  "idVendor": "0a5c",
+  "idProduct": "0bdc",
+  "bcdDevice": "0001",
+  "speed": "5000",
+  "busnum": "2",
+  "devnum": "5",
+  "bConfigurationValue": "1",
+  "bNumConfigurations": "1",
+  "kernel": "7.2.11-zen1-1-zen",
+  "descriptor_bytes": 56,
+  "sha256": "46342bbd053cb7a270f6039a8c620217f5303ae28a4ddcf70def71f048709eb4",
+  "source": "sysfs cached descriptor; NOT an oversized EP0 control read"
+}

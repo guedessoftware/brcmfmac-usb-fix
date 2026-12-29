@@ -1,0 +1,12 @@
+format = 2
+pkgname = linux-zen
+pkgbase = linux-zen
+pkgver = 7.2.11.zen1-1
+pkgarch = x86_64
+pkgbuild_sha256sum = f50d5c16f518a62093a37b7910db9f330479bfe5ab49b34d5560f89f1074bcae
+packager = Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+builddate = 1792110522
+builddir = /build
+startdir = /startdir
+buildtool = devtools
+buildtoolver = 1:1.5.2-1-any

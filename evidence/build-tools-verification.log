@@ -1,0 +1,16 @@
+gpgv: Signature made Mon May 26 20:50:03 2025 -04
+gpgv:                using EDDSA key E75CD4814A77AD943C7AB5A3E0959FEA8B550539
+gpgv: Good signature from "George Rawlinson <george@rawlinson.net.nz>"
+gpgv:                 aka "George Rawlinson <grawlinson@archlinux.org>"
+gpgv: Signature made Tue Sep  8 06:18:46 2026 -04
+gpgv:                using EDDSA key 05C7775A9E8B977407FE08E69D4C5AA15426DA0A
+gpgv: Good signature from "Frederik Schwan <frederik@tty42.de>"
+gpgv:                 aka "Frederik Schwan <frederik.schwan@linux.com>"
+gpgv:                 aka "Frederik Schwan <frederik.schwan@mailbox.org>"
+gpgv:                 aka "Frederik Schwan <frederik@schw4n.de>"
+gpgv:                 aka "Frederik Schwan <frederik@schwan.it>"
+gpgv:                 aka "Frederik Schwan <freswa@archlinux.org>"
+gpgv: Signature made Thu Dec 24 13:15:27 2026 -04
+gpgv:                using EDDSA key 83BC8889351B5DEBBB68416EB8AC08600F108CDF
+gpgv: Good signature from "Jan Alexander Steffens (heftig) <jan.steffens@gmail.com>"
+gpgv:                 aka "Jan Alexander Steffens (heftig) <heftig@archlinux.org>"

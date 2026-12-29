@@ -1,0 +1,29 @@
+{
+  "kernel": "7.2.11-zen1-1-zen",
+  "sysfs_device": "2-3",
+  "cached_bytes": 56,
+  "control_reads": [
+    {
+      "requested": 9,
+      "returned": 9
+    },
+    {
+      "requested": 39,
+      "returned": 39
+    },
+    {
+      "requested": 57,
+      "returned": 57
+    },
+    {
+      "requested": 255,
+      "returned": 57
+    }
+  ],
+  "idVendor": "0a5c",
+  "idProduct": "0bdc",
+  "bcdDevice": "0001",
+  "speed": "5000",
+  "busnum": "2",
+  "devnum": "5"
+}

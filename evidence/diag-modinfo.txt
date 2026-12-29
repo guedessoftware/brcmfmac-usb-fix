@@ -1,0 +1,8 @@
+filename:       /home/guedes/Projetos/brcmfmac-usb-fix/build/diag/brcmfmac_usb_diag.ko
+description:    Read-only BCM43569 short SuperSpeed configuration diagnostic
+license:        Dual BSD/GPL
+srcversion:     5B1637C283E4ADFC4700646
+depends:        
+name:           brcmfmac_usb_diag
+retpoline:      Y
+vermagic:       7.2.11-zen1-1-zen SMP preempt mod_unload 

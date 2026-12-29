@@ -1,0 +1,8 @@
+{
+  "stock": "0D110C8324FB67CF2793832",
+  "rebuilt_unmodified": "1611EE5A860EAAFE27FF32B",
+  "patched": "D6AFD76B8B21CA4F12B39CE",
+  "baseline_matches_stock_srcversion": false,
+  "rebuilt_intree_unmodified": "0D110C8324FB67CF2793832",
+  "intree_srcversion_matches_stock": true
+}

@@ -1,0 +1,36 @@
+{
+  "advertised_length": 39,
+  "received_length": 57,
+  "interfaces": [
+    {
+      "number": 0,
+      "alt": 0,
+      "announced_endpoints": 3,
+      "endpoints": [
+        {
+          "address": "0x81",
+          "type": 3,
+          "direction": "in",
+          "max_packet": 64,
+          "ss_companion": true
+        },
+        {
+          "address": "0x82",
+          "type": 2,
+          "direction": "in",
+          "max_packet": 1024,
+          "ss_companion": true
+        },
+        {
+          "address": "0x02",
+          "type": 2,
+          "direction": "out",
+          "max_packet": 1024,
+          "ss_companion": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "has_bulk_out": true
+}

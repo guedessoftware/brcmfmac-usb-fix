@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: ISC
+# Packaging stage for scripts/build-test-kernel.sh; never replaces linux-zen.
+pkgname=linux-zen-bcm43569-test
+pkgver=7.2.11.zen1.test1
+pkgrel=1
+pkgdesc='Separate ZEN test kernel for the BCM43569 short SuperSpeed configuration quirk'
+arch=('x86_64')
+license=('GPL-2.0-only')
+depends=('coreutils' 'kmod' 'initramfs')
+options=('!strip' '!debug')
+
+package() {
+    local project=${BCM43569_PROJECT_ROOT:?Run scripts/build-test-kernel.sh}
+    local src="$project/build/test-kernel/source"
+    local obj="$project/build/test-kernel/objects"
+    local release
+    read -r release < "$project/build/test-kernel/kernel.release"
+    [[ "$release" == 7.2.11-zen1-bcm43569-test1 ]] || return 1
+    [[ -s "$obj/arch/x86/boot/bzImage" && -s "$obj/modules.order" ]] || return 1
+    [[ $(cat "$obj/include/config/kernel.release") == "$release" ]] || return 1
+    make -C "$src" O="$obj" LOCALVERSION= \
+        INSTALL_MOD_PATH="$pkgdir/usr" INSTALL_MOD_STRIP=1 DEPMOD=/usr/bin/true modules_install
+    local moddir="$pkgdir/usr/lib/modules/$release"
+    # Build-system symlinks must not reference the developer's workspace.
+    rm -f "$moddir/build" "$moddir/source"
+    install -Dm644 "$obj/arch/x86/boot/bzImage" "$moddir/vmlinuz"
+    printf '%s\n' "$pkgname" > "$moddir/pkgbase"
+    install -Dm644 "$obj/.config" "$moddir/config"
+    install -Dm644 "$src/COPYING" "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+    install -Dm644 "$src/LICENSES/preferred/GPL-2.0" "$pkgdir/usr/share/licenses/$pkgname/GPL-2.0"
+}

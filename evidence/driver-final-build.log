@@ -1,0 +1,12 @@
+make: Entering directory '/usr/lib/modules/7.2.11-zen1-1-zen/build'
+make[1]: Entrando no diretório '/home/guedes/Projetos/brcmfmac-usb-fix/build/brcm80211/brcmfmac'
+
+  CC [M]  usb.o
+  LD [M]  brcmfmac.o
+  MODPOST Module.symvers
+  CC [M]  brcmfmac.mod.o
+  LD [M]  brcmfmac.ko
+  BTF [M] brcmfmac.ko
+make[1]: Saindo do diretório '/home/guedes/Projetos/brcmfmac-usb-fix/build/brcm80211/brcmfmac'
+
+make: Leaving directory '/usr/lib/modules/7.2.11-zen1-1-zen/build'

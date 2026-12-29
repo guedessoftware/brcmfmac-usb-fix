@@ -1,0 +1,17 @@
+name: Offline descriptor tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: make test
+      - run: |
+          for script in scripts/*.sh packaging/PKGBUILD packaging/postboot/PKGBUILD packaging/grub-test.cfg; do
+            bash -n "$script" || exit
+          done
+      - run: python3 -m py_compile scripts/*.py

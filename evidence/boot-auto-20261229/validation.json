@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-29",
+  "boot_id": "e93aa8c8-802d-453a-a9ef-99dbed89b8bd",
+  "boot_started_local": "2026-12-29 19:34:15",
+  "timezone": "-04",
+  "kernel": "7.2.11-zen1-bcm43569-test1",
+  "module_srcversion": "22040D130FD68DE79F7EBEC",
+  "automatic_driver_initialization_after_reboot": "confirmed in this boot",
+  "firmware_initialization_seconds_since_boot": 4.15405,
+  "networkmanager_connected": true,
+  "vendor_load_failures_in_accessible_current_boot_log": [],
+  "manual_module_actions_by_agent_in_this_boot": false,
+  "cold_boot_with_adapter_power_loss": "not tested",
+  "throughput_benchmark": "not executed",
+  "suspend_resume": "not executed",
+  "privacy": "No SSID, IP address, MAC address, hostname or credentials stored in these new captures",
+  "nonfatal_messages": "Firmware reports missing optional clm_blob and txcap_blob; out-of-tree module taint is present"
+}

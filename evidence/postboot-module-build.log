@@ -1,0 +1,60 @@
+patching file /home/guedes/Projetos/brcmfmac-usb-fix/build/postboot/brcm80211/brcmfmac/usb.c
+make: Entering directory '/home/guedes/Projetos/brcmfmac-usb-fix/build/test-kernel/objects'
+make[1]: Entrando no diretório '/home/guedes/Projetos/brcmfmac-usb-fix/build/postboot/brcm80211/brcmfmac'
+
+  CC [M]  cfg80211.o
+  CC [M]  chip.o
+  CC [M]  fwil.o
+  CC [M]  fweh.o
+  CC [M]  p2p.o
+  CC [M]  proto.o
+  CC [M]  common.o
+  CC [M]  core.o
+  CC [M]  firmware.o
+  CC [M]  fwvid.o
+  CC [M]  feature.o
+  CC [M]  btcoex.o
+  CC [M]  vendor.o
+  CC [M]  pno.o
+  CC [M]  xtlv.o
+  CC [M]  bcdc.o
+  CC [M]  fwsignal.o
+  CC [M]  commonring.o
+  CC [M]  flowring.o
+  CC [M]  msgbuf.o
+  CC [M]  sdio.o
+  CC [M]  bcmsdh.o
+  CC [M]  usb.o
+  CC [M]  pcie.o
+  CC [M]  debug.o
+  CC [M]  tracepoint.o
+  CC [M]  dmi.o
+  CC [M]  acpi.o
+  CC [M]  wcc/core.o
+  CC [M]  cyw/core.o
+  CC [M]  bca/core.o
+  CC [M]  wcc/module.o
+  LD [M]  brcmfmac.o
+  CC [M]  bca/module.o
+  CC [M]  cyw/module.o
+  LD [M]  wcc/brcmfmac-wcc.o
+  LD [M]  bca/brcmfmac-bca.o
+  LD [M]  cyw/brcmfmac-cyw.o
+  MODPOST Module.symvers
+  CC [M]  brcmfmac.mod.o
+  CC [M]  .module-common.o
+  CC [M]  wcc/brcmfmac-wcc.mod.o
+  CC [M]  cyw/brcmfmac-cyw.mod.o
+  CC [M]  bca/brcmfmac-bca.mod.o
+  LD [M]  brcmfmac.ko
+  LD [M]  wcc/brcmfmac-wcc.ko
+  LD [M]  cyw/brcmfmac-cyw.ko
+  BTF [M] wcc/brcmfmac-wcc.ko
+  BTF [M] cyw/brcmfmac-cyw.ko
+  BTF [M] brcmfmac.ko
+  LD [M]  bca/brcmfmac-bca.ko
+  BTF [M] bca/brcmfmac-bca.ko
+make[1]: Saindo do diretório '/home/guedes/Projetos/brcmfmac-usb-fix/build/postboot/brcm80211/brcmfmac'
+
+make: Leaving directory '/home/guedes/Projetos/brcmfmac-usb-fix/build/test-kernel/objects'
+Signed test module built; no installed module was changed.

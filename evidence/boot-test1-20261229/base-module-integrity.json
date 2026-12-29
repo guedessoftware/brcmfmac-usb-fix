@@ -1,0 +1,7 @@
+{
+  "test_kernel_base_module_matches_original_package": true,
+  "sha256": "f2fd875cab86105e3fb99eafd4223778cce133034a8c171562c88e162b040587",
+  "selected_disk_module": "/lib/modules/7.2.11-zen1-bcm43569-test1/kernel/drivers/net/wireless/broadcom/brcm80211/brcmfmac/brcmfmac.ko.zst",
+  "loaded_srcversion": "0D110C8324FB67CF2793832",
+  "old_distribution_7_2_module_present": false
+}

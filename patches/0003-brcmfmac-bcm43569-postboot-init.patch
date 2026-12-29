@@ -1,0 +1,103 @@
+Subject: [EXPERIMENTAL PATCH] brcmfmac: defer BCM43569 warm USB attach until module init can finish
+
+A BCM43569 left in runtime mode (0a5c:0bdc, revision 0001) across reboot
+skips the asynchronous firmware download and calls brcmf_attach directly
+inside USB registration, while brcmfmac module_init is still running.
+brcmf_attach synchronously requests brcmfmac-wcc, which itself depends on
+brcmfmac. The userspace module loader waits for the parent module load;
+probe stalls until the udev/module-loading task is interrupted (-512).
+The WCC module can then load, but the USB interface remains unbound.
+
+Defer only this known runtime identity, and only while brcmfmac is COMING,
+to a short-lived ordinary kthread. Hold the module and device references;
+use the existing dev_init_done disconnect rendezvous, then exit via
+module_put_and_kthread_exit. Never access devinfo after completing it.
+Other USB identities, built-in builds and the firmware-download path keep
+their current behaviour. This is not a PROBE_PREFER_ASYNCHRONOUS change:
+synchronous request_module is not permitted in generic async workers.
+
+Status: boot log confirms the failure; patched live loading still requires
+validation on hardware. No Signed-off-by supplied pending human review.
+
+---
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c
+@@ -4,6 +4,7 @@
+  */
+ 
+ #include <linux/kernel.h>
++#include <linux/kthread.h>
+ #include <linux/module.h>
+ #include <linux/firmware.h>
+ #include <linux/usb.h>
+@@ -1241,6 +1242,57 @@
+ 	return fwreq;
+ }
+ 
++#if IS_MODULE(CONFIG_BRCMFMAC)
++static bool brcmf_usb_postboot_defer_needed(struct usb_device *usb)
++{
++	return module_is_coming(THIS_MODULE) &&
++		le16_to_cpu(usb->descriptor.idVendor) == 0x0a5c &&
++		le16_to_cpu(usb->descriptor.idProduct) == 0x0bdc &&
++		le16_to_cpu(usb->descriptor.bcdDevice) == 0x0001;
++}
++
++/* A normal kthread may load the WCC module synchronously. An async probe
++ * worker cannot: request_module() warns about async-worker dependency cycles.
++ */
++static int brcmf_usb_postboot_thread(void *data)
++{
++	struct brcmf_usbdev_info *devinfo = data;
++	struct device *dev = devinfo->dev;
++	int ret;
++
++	ret = brcmf_alloc(dev, devinfo->settings);
++	if (!ret)
++		ret = brcmf_attach(dev);
++	if (ret)
++		dev_err(dev, "postboot attach failed: %d\n", ret);
++
++	/* Disconnect may free devinfo as soon as this completion is signalled.
++	 * The device reference and module reference outlive that structure.
++	 */
++	complete(&devinfo->dev_init_done);
++	if (ret)
++		device_release_driver(dev);
++	put_device(dev);
++	module_put_and_kthread_exit(ret);
++}
++
++static int brcmf_usb_defer_postboot(struct brcmf_usbdev_info *devinfo)
++{
++	struct task_struct *task;
++
++	if (!try_module_get(THIS_MODULE))
++		return -ENODEV;
++	get_device(devinfo->dev);
++	task = kthread_run(brcmf_usb_postboot_thread, devinfo, "brcmf_usb_init");
++	if (IS_ERR(task)) {
++		put_device(devinfo->dev);
++		module_put(THIS_MODULE);
++		return PTR_ERR(task);
++	}
++	return 0;
++}
++#endif
++
+ static int brcmf_usb_probe_cb(struct brcmf_usbdev_info *devinfo,
+ 			      enum brcmf_fwvendor fwvid)
+ {
+@@ -1286,6 +1338,11 @@
+ 		goto fail;
+ 
+ 	if (!brcmf_usb_dlneeded(devinfo)) {
++#if IS_MODULE(CONFIG_BRCMFMAC)
++		/* Let module_init finish before WCC loads this module as a dependency. */
++		if (brcmf_usb_postboot_defer_needed(devinfo->usbdev))
++			return brcmf_usb_defer_postboot(devinfo);
++#endif
+ 		ret = brcmf_alloc(devinfo->dev, devinfo->settings);
+ 		if (ret)
+ 			goto fail;

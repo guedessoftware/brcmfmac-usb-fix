@@ -1,0 +1,13 @@
+{
+  "package": "brcmfmac-bcm43569-test1-0.2.0-1-x86_64.pkg.tar.zst",
+  "sha256": "7905274842241e0fd0a48570184a1973a104e3f45e74e0cdf91e3fee4fb4c821",
+  "payload": [
+    "usr/lib/modules/7.2.11-zen1-bcm43569-test1/updates/brcmfmac.ko.zst",
+    "usr/share/licenses/brcmfmac-bcm43569-test1/ISC.txt"
+  ],
+  "stock_kernel_module_overwritten": false,
+  "vermagic": "7.2.11-zen1-bcm43569-test1 SMP preempt mod_unload",
+  "srcversion": "22040D130FD68DE79F7EBEC",
+  "same_signing_key_as_running_test_kernel": true,
+  "live_validation": "pending root execution"
+}

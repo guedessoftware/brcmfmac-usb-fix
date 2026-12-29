@@ -1,0 +1,48 @@
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-wireless@vger.kernel.org
+Subject: [RFC] USB: BCM43569 runtime SuperSpeed configuration advertises 39 bytes but returns 57
+
+LOCAL DRAFT. Not sent. Human authorship and submission review still required.
+
+On a Broadcom BCM43569/2, Garuda Linux with ZEN 7.2.11, the bootloader
+personality is 0a5c:bd27 and runtime personality is 0a5c:0bdc, bcdDevice 0001.
+At SuperSpeed, the runtime configuration announces three endpoints but
+wTotalLength is 39. A request of 39 bytes ends at the first byte of the
+second SuperSpeed companion. The useful cached configuration has 38 bytes,
+without Bulk OUT, and brcmfmac reports "No TX (out) Bulk EP found".
+
+Read-only GET_DESCRIPTOR requests on the affected hardware returned:
+
+  requested 9: received 9
+  requested 39: received 39
+  requested 57: received 57
+  requested 255: received the same 57 bytes
+
+The complete configuration is:
+
+09 02 27 00 01 01 00 a0 70 09 04 00 00 03 ff 02 ff 02
+07 05 81 03 40 00 04 06 30 00 00 40 00
+07 05 82 02 00 04 00 06 30 01 00 00 00
+07 05 02 02 00 04 00 06 30 01 00 00 00
+
+The lengths match missing accounting of SuperSpeed companion descriptors:
+9 + 9 + 3*7 = 39; 9 + 9 + 3*(7+6) = 57.
+
+A local USB-core workaround requests 57 bytes only for the observed vendor,
+product, revision, single configuration, SuperSpeed and exact nine-byte
+configuration header. It uses the ordinary parser and bytes actually returned,
+without fabricating an endpoint. After boot, all endpoints and companions
+are present in sysfs.
+
+A separate brcmfmac/WCC loading problem was then observed. A local module
+candidate allowed connection with IPv4 and TX/RX. Automatic attach was also
+confirmed on a subsequent reboot, with firmware initialized about 4.15 seconds
+after boot. Cold boot, suspend/resume and sustained throughput remain pending.
+
+Both local changes apply without fuzz to mainline snapshot
+ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7 (7.4.0 Makefile). This snapshot was
+inspected as source only, not compiled or booted on the adapter.
+
+Before preparing the final USB patch, is a device-specific length correction
+in usb_get_configuration acceptable, or should this use a USB quirk mechanism?
+Real descriptor captures are available; firmware is not redistributed.

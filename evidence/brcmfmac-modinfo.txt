@@ -1,0 +1,6 @@
+filename:       /home/guedes/Projetos/brcmfmac-usb-fix/build/brcm80211/brcmfmac/brcmfmac.ko
+license:        Dual BSD/GPL
+srcversion:     D6AFD76B8B21CA4F12B39CE
+depends:        cfg80211,brcmutil,mmc_core
+name:           brcmfmac
+vermagic:       7.2.11-zen1-1-zen SMP preempt mod_unload 

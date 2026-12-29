@@ -1,0 +1,33 @@
+python3 -m unittest discover -s tests -v
+test_all_truncated_responses_rejected (test_descriptors.DescriptorTests.test_all_truncated_responses_rejected) ... ok
+test_complete_synthetic_response (test_descriptors.DescriptorTests.test_complete_synthetic_response) ... ok
+test_deterministic_malformed_input (test_descriptors.DescriptorTests.test_deterministic_malformed_input) ... ok
+test_do_not_guess_tx_address (test_descriptors.DescriptorTests.test_do_not_guess_tx_address) ... ok
+test_header_mutations_untouched (test_descriptors.DescriptorTests.test_header_mutations_untouched) ... ok
+test_malformed_tail_rejected (test_descriptors.DescriptorTests.test_malformed_tail_rejected) ... ok
+test_observed_identity_requests_57 (test_descriptors.DescriptorTests.test_observed_identity_requests_57) ... ok
+test_other_devices_untouched (test_descriptors.DescriptorTests.test_other_devices_untouched) ... ok
+test_other_lengths_untouched (test_descriptors.DescriptorTests.test_other_lengths_untouched) ... ok
+test_parser_malformed_lengths (test_descriptors.DescriptorTests.test_parser_malformed_lengths) ... ok
+test_prefix_mutations_rejected (test_descriptors.DescriptorTests.test_prefix_mutations_rejected) ... ok
+test_real_capture_is_truncated (test_descriptors.DescriptorTests.test_real_capture_is_truncated) ... ok
+test_real_endpoints (test_descriptors.DescriptorTests.test_real_endpoints) ... ok
+test_short_header_guard (test_descriptors.DescriptorTests.test_short_header_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.054s
+
+OK
+mkdir -p build/diag
+cp module/Makefile module/*.c module/*.h build/diag/
+make -C /usr/lib/modules/7.2.11-zen1-1-zen/build M=/home/guedes/Projetos/brcmfmac-usb-fix/build/diag W=1 modules
+make[1]: Entering directory '/usr/lib/modules/7.2.11-zen1-1-zen/build'
+make[2]: Entrando no diretório '/home/guedes/Projetos/brcmfmac-usb-fix/build/diag'
+
+  CC [M]  brcmfmac_usb_diag.o
+  MODPOST Module.symvers
+  LD [M]  brcmfmac_usb_diag.ko
+  BTF [M] brcmfmac_usb_diag.ko
+make[2]: Saindo do diretório '/home/guedes/Projetos/brcmfmac-usb-fix/build/diag'
+
+make[1]: Leaving directory '/usr/lib/modules/7.2.11-zen1-1-zen/build'

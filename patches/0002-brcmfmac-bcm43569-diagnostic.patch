@@ -1,0 +1,27 @@
+Subject: [PATCH] brcmfmac: diagnose observed BCM43569 short SuperSpeed configuration
+
+On the observed 0a5c:0bdc revision 0001 a 39-byte SuperSpeed configuration
+has no TX endpoint. Add a device-specific hint at the existing failure
+path. Do not fabricate an endpoint or change probe success conditions.
+This diagnostic patch alone does NOT repair the USB configuration.
+
+No Signed-off-by supplied; human review and DCO certification are needed.
+
+---
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c
+@@ -1427,6 +1427,13 @@
+ 		goto fail;
+ 	}
+ 	if (devinfo->tx_pipe == 0) {
++		if (le16_to_cpu(usb->descriptor.idVendor) == 0x0a5c &&
++		    le16_to_cpu(usb->descriptor.idProduct) == 0x0bdc &&
++		    le16_to_cpu(usb->descriptor.bcdDevice) == 0x0001 &&
++		    usb->speed == USB_SPEED_SUPER && usb->actconfig &&
++		    le16_to_cpu(usb->actconfig->desc.wTotalLength) == 38)
++			dev_err(&intf->dev,
++				"BCM43569 short SuperSpeed configuration: inspect USB wTotalLength before assigning a TX endpoint\n");
+ 		brcmf_err("No TX (out) Bulk EP found\n");
+ 		ret = -ENODEV;
+ 		goto fail;

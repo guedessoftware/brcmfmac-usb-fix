@@ -1,0 +1,67 @@
+{
+  "advertised_length": 39,
+  "received_length": 57,
+  "interfaces": [
+    {
+      "number": 0,
+      "alt": 0,
+      "announced_endpoints": 3,
+      "endpoints": [
+        {
+          "address": "0x81",
+          "type": 3,
+          "direction": "in",
+          "max_packet": 64,
+          "ss_companion": true
+        },
+        {
+          "address": "0x82",
+          "type": 2,
+          "direction": "in",
+          "max_packet": 1024,
+          "ss_companion": true
+        },
+        {
+          "address": "0x02",
+          "type": 2,
+          "direction": "out",
+          "max_packet": 1024,
+          "ss_companion": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "has_bulk_out": true,
+  "kernel": "7.2.11-zen1-bcm43569-test1",
+  "usb_port": "2-3",
+  "enumeration_ok": true,
+  "network_interfaces": [
+    {
+      "name": "wlan0",
+      "operstate": "up",
+      "driver_module": "brcmfmac",
+      "carrier": 1,
+      "statistics": {
+        "tx_packets": 109,
+        "rx_packets": 651,
+        "tx_errors": 0,
+        "rx_errors": 0
+      },
+      "has_global_ipv4": true
+    }
+  ],
+  "throughput_test": "not executed",
+  "suspend_resume_test": "not executed",
+  "radio_initialized": true,
+  "initialization_status": "network-interface-ready",
+  "driver_diagnostics": {
+    "brcmfmac_state": "live",
+    "wcc_state": "live",
+    "loaded_srcversion": "22040D130FD68DE79F7EBEC",
+    "boot_vendor_load_errors": [
+      "ieee80211 phy0: brcmf_attach: brcmf_fwvid_attach failed",
+      "brcmfmac: brcmf_fwvid_request_module: mod=wcc: failed -512"
+    ]
+  }
+}

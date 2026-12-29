@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-29",
+  "method": "User installed isolated signed module package; agent performed read-only checks after reload",
+  "check_live_exit_code": 0,
+  "networkmanager_connected": true,
+  "kernel_and_driver_unchanged_during_verification": true,
+  "automatic_load_after_reboot": "not tested",
+  "cold_boot": "not tested",
+  "suspend_resume": "not tested",
+  "throughput_benchmark": "not tested",
+  "initial_false_negative": "netdev parent is USB device; brcmfmac binds child USB interface",
+  "privacy": "No SSID, IP address, MAC address or credentials recorded"
+}

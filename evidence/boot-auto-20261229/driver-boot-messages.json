@@ -1,0 +1,26 @@
+[
+  {
+    "seconds_since_boot": 3.758599,
+    "message": "Linux version 7.2.11-zen1-bcm43569-test1 (brcmfmac-usb-fix@test) (gcc (GCC) 16.2.1 20260810, GNU ld (GNU Binutils) 2.47) #1 ZEN SMP PREEMPT_DYNAMIC Mon Dec 28 16:39:23 -04 2026"
+  },
+  {
+    "seconds_since_boot": 4.133058,
+    "message": "brcmfmac: loading out-of-tree module taints kernel."
+  },
+  {
+    "seconds_since_boot": 4.149038,
+    "message": "usbcore: registered new interface driver brcmfmac"
+  },
+  {
+    "seconds_since_boot": 4.153008,
+    "message": "brcmfmac: brcmf_c_process_clm_blob: no clm_blob available (err=-2), device may have limited channels available"
+  },
+  {
+    "seconds_since_boot": 4.153028,
+    "message": "brcmfmac: brcmf_c_process_txcap_blob: no txcap_blob available (err=-2)"
+  },
+  {
+    "seconds_since_boot": 4.15405,
+    "message": "brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM43569/2 wl0: Feb 13 2015 15:49:51 version 7.35.143.46 (r534630) FWID 01-6a0a5195"
+  }
+]

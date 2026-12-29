@@ -1,0 +1,19 @@
+Dec 28 14:18:27 linux-pc kernel: usb 2-3: New USB device found, idVendor=0a5c, idProduct=bd27, bcdDevice= 0.01
+Dec 28 14:18:27 linux-pc kernel: brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac43569 for chip BCM43569/2
+Dec 28 14:18:27 linux-pc kernel: usbcore: registered new interface driver brcmfmac
+Dec 28 14:18:28 linux-pc kernel: brcmfmac: brcmf_usb_dl_cmd: usb_submit_urb failed -19
+Dec 28 14:18:28 linux-pc kernel: brcmfmac: brcmf_usb_dl_cmd: dl cmd 5 failed: err=-19
+Dec 28 14:18:28 linux-pc kernel: usb 2-3: New USB device found, idVendor=0a5c, idProduct=0bdc, bcdDevice= 0.01
+Dec 28 14:18:28 linux-pc kernel: usb 2-3: config 1 descriptor has 1 excess byte, ignoring
+Dec 28 14:18:28 linux-pc kernel: usb 2-3: invalid SuperSpeed endpoint companion descriptor of length 0, skipping
+Dec 28 14:18:28 linux-pc kernel: usb 2-3: config 1 interface 0 altsetting 0 has 2 endpoint descriptors, different from the interface descriptor's value: 3
+Dec 28 14:18:28 linux-pc kernel: brcmfmac: brcmf_usb_probe: No TX (out) Bulk EP found
+Dec 28 14:30:25 linux-pc kernel: usb 2-3: New USB device found, idVendor=0a5c, idProduct=bd27, bcdDevice= 0.01
+Dec 28 14:30:25 linux-pc kernel: brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac43569 for chip BCM43569/2
+Dec 28 14:30:25 linux-pc kernel: brcmfmac: brcmf_usb_dl_cmd: usb_submit_urb failed -19
+Dec 28 14:30:25 linux-pc kernel: brcmfmac: brcmf_usb_dl_cmd: dl cmd 5 failed: err=-19
+Dec 28 14:30:25 linux-pc kernel: usb 2-3: New USB device found, idVendor=0a5c, idProduct=0bdc, bcdDevice= 0.01
+Dec 28 14:30:25 linux-pc kernel: usb 2-3: config 1 descriptor has 1 excess byte, ignoring
+Dec 28 14:30:25 linux-pc kernel: usb 2-3: invalid SuperSpeed endpoint companion descriptor of length 0, skipping
+Dec 28 14:30:25 linux-pc kernel: usb 2-3: config 1 interface 0 altsetting 0 has 2 endpoint descriptors, different from the interface descriptor's value: 3
+Dec 28 14:30:25 linux-pc kernel: brcmfmac: brcmf_usb_probe: No TX (out) Bulk EP found

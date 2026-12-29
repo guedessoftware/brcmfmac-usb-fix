@@ -1,0 +1,6 @@
+Linux linux-pc 7.2.11-zen1-1-zen #1 ZEN SMP PREEMPT_DYNAMIC Fri, 16 Oct 2026 00:28:42 +0000 x86_64 GNU/Linux
+gcc (GCC) 16.2.1 20260810
+linux-zen 7.3.11.zen1-2
+linux-zen-headers 7.3.11.zen1-2
+USB core built-in: CONFIG_USB=y
+Sudo unavailable: no new privileges; /dev/bus/usb absent

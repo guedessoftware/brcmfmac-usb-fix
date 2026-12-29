@@ -1,0 +1,12 @@
+total: 0 errors, 0 warnings, 40 lines checked
+
+patches/0001-usb-core-bcm43569-short-config.patch has no obvious style problems and is ready for submission.
+
+NOTE: Ignored message types: CAMELCASE
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+total: 0 errors, 0 warnings, 0 checks, 13 lines checked
+
+patches/0002-brcmfmac-bcm43569-diagnostic.patch has no obvious style problems and is ready for submission.
+
+NOTE: Ignored message types: CAMELCASE

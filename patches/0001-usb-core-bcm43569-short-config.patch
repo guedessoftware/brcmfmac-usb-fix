@@ -1,0 +1,67 @@
+Subject: [EXPERIMENTAL PATCH] USB: core: extend BCM43569 short SuperSpeed configuration read
+
+The observed 0a5c:0bdc revision 0001 configuration advertises three
+endpoints but wTotalLength is 39. At SuperSpeed the cached response stops
+at the second endpoint; the third endpoint is absent from the host cache.
+An EP0 capture on the affected hardware confirms that requests for 57 and
+255 bytes both return the same 57-byte configuration, despite its header
+still advertising 39. The complete response contains interrupt IN 0x81,
+bulk IN 0x82 and bulk OUT 0x02, each with its SuperSpeed companion.
+The 39-byte request cuts off after the first byte of the second companion.
+
+Request 57 bytes only for the observed runtime identity, speed and header.
+Use the existing short-read handling and USB parser; never synthesize an
+endpoint or change the bootloader personality or another device.
+
+Status: descriptor-level cause confirmed by hardware EP0 capture on
+2026-12-28; live enumeration and Wi-Fi validation with the patched USB
+core remain REQUIRED before upstream submission or production use.
+No Signed-off-by is supplied: the human submitter must review and certify
+DCO compliance using their own identity before upstream submission.
+
+---
+diff --git a/drivers/usb/core/config.c b/drivers/usb/core/config.c
+--- a/drivers/usb/core/config.c
++++ b/drivers/usb/core/config.c
+@@ -899,6 +899,32 @@
+ 
+ 
+ /*
++ * BCM43569 runtime firmware can report the USB 2 configuration length while
++ * serving SuperSpeed endpoint companions. Limit the larger read to the exact
++ * observed device revision and configuration header. Never invent endpoints:
++ * usb_parse_configuration() must parse only bytes returned by the device.
++ */
++static unsigned int usb_bcm43569_config_length(struct usb_device *dev,
++		unsigned int cfgno, const struct usb_config_descriptor *desc,
++		int received, unsigned int length)
++{
++	static const unsigned char short_header[] = {
++		9, USB_DT_CONFIG, 39, 0, 1, 1, 0, 0xa0, 0x70
++	};
++
++	if (received >= USB_DT_CONFIG_SIZE && cfgno == 0 &&
++	    dev->descriptor.bNumConfigurations == 1 &&
++	    le16_to_cpu(dev->descriptor.idVendor) == 0x0a5c &&
++	    le16_to_cpu(dev->descriptor.idProduct) == 0x0bdc &&
++	    le16_to_cpu(dev->descriptor.bcdDevice) == 0x0001 &&
++	    dev->speed == USB_SPEED_SUPER && length == 39 &&
++	    !memcmp(desc, short_header, sizeof(short_header)))
++		return 57;
++
++	return length;
++}
++
++/*
+  * Get the USB config descriptors, cache and parse'em
+  *
+  * hub-only!! ... and only in reset path, or usb_new_device()
+@@ -973,6 +999,8 @@
+ 		}
+ 		length = max_t(int, le16_to_cpu(desc->wTotalLength),
+ 		    USB_DT_CONFIG_SIZE);
++		length = usb_bcm43569_config_length(dev, cfgno, desc,
++						    result, length);
+ 
+ 		bigbuffer = kmalloc(length, GFP_KERNEL);
+ 		if (!bigbuffer) {

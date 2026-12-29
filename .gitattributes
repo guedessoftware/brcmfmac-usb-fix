@@ -1,0 +1,9 @@
+# Keep patches and scripts portable without altering captured USB bytes.
+* text=auto
+*.patch text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.bin -text
+# Preserve captured output and unified-diff context verbatim.
+evidence/** -whitespace
+patches/*.patch -whitespace

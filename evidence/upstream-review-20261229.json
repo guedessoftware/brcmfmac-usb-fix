@@ -1,0 +1,63 @@
+{
+  "checked_on": "2026-12-29",
+  "repository": "https://github.com/torvalds/linux",
+  "commit": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+  "version_observed": "7.4.0",
+  "files": [
+    {
+      "path": "MAINTAINERS",
+      "git_blob_sha": "27f21172bfaad579b3259bf7453217af16f18dcb",
+      "url": "https://github.com/torvalds/linux/blob/ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7/MAINTAINERS",
+      "blob_verified": true
+    },
+    {
+      "path": "drivers/usb/core/config.c",
+      "git_blob_sha": "0e79b7f8a73de9c6fa5c66759575d238b081f13b",
+      "url": "https://github.com/torvalds/linux/blob/ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7/drivers/usb/core/config.c",
+      "blob_verified": true
+    },
+    {
+      "path": "drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c",
+      "git_blob_sha": "b41949a9bdc8ed3173f6d915ad1389ae27e08d23",
+      "url": "https://github.com/torvalds/linux/blob/ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c",
+      "blob_verified": true
+    },
+    {
+      "path": "drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwvid.c",
+      "git_blob_sha": "41eafcda77f7e0c9b374f841612b13b8aaebc854",
+      "url": "https://github.com/torvalds/linux/blob/ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwvid.c",
+      "blob_verified": true
+    }
+  ],
+  "notes": [
+    "Current source snapshot only; no boot or compilation of Linux 7.4 was performed.",
+    "Publication and external messages have not been sent."
+  ],
+  "patch_application_checks": [
+    {
+      "patch": "0001-usb-core-bcm43569-short-config.patch",
+      "exit_code": 0,
+      "output": "checking file drivers/usb/core/config.c\n"
+    },
+    {
+      "patch": "0003-brcmfmac-bcm43569-postboot-init.patch",
+      "exit_code": 0,
+      "output": "checking file drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c\n"
+    }
+  ],
+  "usb_c_matches_tested_zen_source": true,
+  "maintainer_commands": [
+    {
+      "path": "drivers/usb/core/config.c",
+      "current_MAINTAINERS": true,
+      "script_version": "local ZEN 7.2.11",
+      "output": "Greg Kroah-Hartman <gregkh@linuxfoundation.org> (maintainer:USB SUBSYSTEM)\nlinux-usb@vger.kernel.org (open list:USB SUBSYSTEM)\nlinux-kernel@vger.kernel.org (open list)\n"
+    },
+    {
+      "path": "drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c",
+      "current_MAINTAINERS": true,
+      "script_version": "local ZEN 7.2.11",
+      "output": "Arend van Spriel <arend.vanspriel@broadcom.com> (maintainer:BROADCOM BRCM80211 IEEE802.11 WIRELESS DRIVERS)\nlinux-wireless@vger.kernel.org (open list:BROADCOM BRCM80211 IEEE802.11 WIRELESS DRIVERS)\nbrcm80211@lists.linux.dev (open list:BROADCOM BRCM80211 IEEE802.11 WIRELESS DRIVERS)\nbrcm80211-dev-list.pdl@broadcom.com (open list:BROADCOM BRCM80211 IEEE802.11 WIRELESS DRIVERS)\nlinux-kernel@vger.kernel.org (open list)\n"
+    }
+  ]
+}

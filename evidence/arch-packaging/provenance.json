@@ -1,0 +1,9 @@
+{
+  "pkgbuild_sha256": "f50d5c16f518a62093a37b7910db9f330479bfe5ab49b34d5560f89f1074bcae",
+  "source_sha256": {
+    "downloads/linux-7.2.11.tar.xz": "fd0fc479f983a8c05313f13e9c36330fe6651cf725396748c40d5cd93fa1e6a4",
+    "downloads/linux-v7.2.11-zen1.patch.zst": "402d4211ddbb462456f6ed6525db4bf7153020193b708a77080ccac9e91d5610"
+  },
+  "config_blake2b": "69192c404e1269e87f2bbf850896dc4d52a8516e607a1f443e8cf4cb50190913d6127df1ca605ad532e3afe2a725597f47e6ccc1e64b3944937824014f1bf5c1",
+  "reconstructed_tree_matches_codeload": true
+}

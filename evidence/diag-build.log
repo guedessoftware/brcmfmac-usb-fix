@@ -1,0 +1,13 @@
+mkdir -p build/diag
+cp module/Makefile module/*.c module/*.h build/diag/
+make -C /usr/lib/modules/7.2.11-zen1-1-zen/build M=/home/guedes/Projetos/brcmfmac-usb-fix/build/diag W=1 modules
+make[1]: Entering directory '/usr/lib/modules/7.2.11-zen1-1-zen/build'
+make[2]: Entrando no diretório '/home/guedes/Projetos/brcmfmac-usb-fix/build/diag'
+
+  CC [M]  brcmfmac_usb_diag.o
+  MODPOST Module.symvers
+  LD [M]  brcmfmac_usb_diag.ko
+  BTF [M] brcmfmac_usb_diag.ko
+make[2]: Saindo do diretório '/home/guedes/Projetos/brcmfmac-usb-fix/build/diag'
+
+make[1]: Leaving directory '/usr/lib/modules/7.2.11-zen1-1-zen/build'
