@@ -2,6 +2,7 @@
 /downloads/
 /source/
 /dist/
+/.checkpatch-*
 __pycache__/
 *.pyc
 *.o
