@@ -2,6 +2,8 @@
 
 [English summary and review status](README.en.md) · [Como contribuir](CONTRIBUTING.md)
 
+[![Offline tests](https://github.com/guedessoftware/brcmfmac-usb-fix/actions/workflows/tests.yml/badge.svg)](https://github.com/guedessoftware/brcmfmac-usb-fix/actions/workflows/tests.yml)
+
 Correção **experimental**, ferramentas de diagnóstico e evidências para Broadcom
 BCM43569/2 no Garuda Linux, kernel `7.2.11-zen1-1-zen`.
 

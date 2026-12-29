@@ -1,5 +1,7 @@
 # Broadcom BCM43569 USB investigation and experimental fixes
 
+[![Offline tests](https://github.com/guedessoftware/brcmfmac-usb-fix/actions/workflows/tests.yml/badge.svg)](https://github.com/guedessoftware/brcmfmac-usb-fix/actions/workflows/tests.yml)
+
 Hardware-tested investigation of a BCM43569/2 USB Wi-Fi adapter on Garuda
 Linux. The original kernel was `7.2.11-zen1-1-zen`; the isolated test kernel is
 `7.2.11-zen1-bcm43569-test1`. [Documentação em português](README.md).

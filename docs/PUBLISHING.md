@@ -13,9 +13,8 @@ não revisadas. Não há firmware redistribuído.
 
 Na sessão inicial o ambiente impedia inicializar `.git`. Em 2026-12-29, após
 autorização do proprietário para publicar, o repositório local foi inicializado
-na branch main. A publicação tem como destino
-https://github.com/guedessoftware/brcmfmac-usb-fix. O envio depende da criação
-desse repositório na conta autenticada. As capturas locais, árvores de build,
+na branch main. O repositório público foi criado na mesma data em
+https://github.com/guedessoftware/brcmfmac-usb-fix. As capturas locais, árvores de build,
 binários e fontes baixados ficam fora do Git; os arquivos rastreados incluem
 somente o projeto e evidências selecionadas. O commit usa o endereço noreply
 da conta GitHub e não constitui assinatura DCO dos patches.
