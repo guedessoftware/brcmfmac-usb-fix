@@ -11,7 +11,7 @@ jobs:
           persist-credentials: false
       - run: make test
       - run: |
-          for script in scripts/*.sh packaging/PKGBUILD packaging/postboot/PKGBUILD packaging/grub-test.cfg; do
+          for script in scripts/*.sh packaging/PKGBUILD packaging/*/PKGBUILD packaging/grub-test.cfg; do
             bash -n "$script" || exit
           done
       - run: python3 -m py_compile scripts/*.py

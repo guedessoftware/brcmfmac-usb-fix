@@ -7,3 +7,5 @@
 # Preserve captured output and unified-diff context verbatim.
 evidence/** -whitespace
 patches/*.patch -whitespace
+patches/hardware-tested/*.patch -whitespace
+docs/upstream/rfc-v2/*.patch -whitespace

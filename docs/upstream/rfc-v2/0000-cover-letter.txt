@@ -1,0 +1,58 @@
+From: AUTHOR_NAME <AUTHOR_EMAIL>
+To: linux-usb@vger.kernel.org, linux-wireless@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Arend van Spriel <arend.vanspriel@broadcom.com>,
+ brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com
+Subject: [RFC PATCH 0/2] Fix BCM43569 SuperSpeed enumeration and runtime attach
+
+LOCAL REVIEW DRAFT -- not sent. Replace author placeholders, complete human
+review/DCO sign-off and validate the v2 module on hardware before sending.
+
+This series addresses two issues observed on one Broadcom BCM43569/2 USB
+adapter, initially 0a5c:bd27 and operationally 0a5c:0bdc, revision 0001.
+
+1. The runtime SuperSpeed configuration advertises 39 bytes but serves 57.
+   The ordinary read loses the Bulk OUT endpoint. Real EP0 requests of 57
+   and 255 bytes return the same complete descriptor response. A narrowly
+   matched larger read fixes enumeration without synthesizing descriptors.
+2. When firmware remains operational across reboot, USB registration can
+   synchronously attach while brcmfmac is COMING and request the WCC helper,
+   which depends on brcmfmac. A normal kthread lets module_init complete.
+   Deferred-start failures use the caller's existing cleanup path.
+
+The original test setup was Garuda, ZEN 7.2.11, USB 3, BCM43569/2 firmware
+7.35.143.46 (r534630), FWID 01-6a0a5195. The separate test kernel has USB
+built-in. A previous WCC candidate (package 0.2.0, srcversion
+22040D130FD68DE79F7EBEC) established IPv4/TX/RX after reload and automatically
+on a subsequent reboot; firmware initialization was logged at about 4.15 s.
+
+The local v2 candidate fixes the deferred-start error cleanup. It passed 47
+offline tests, compiled with W=1, and was signed/packaged for the same test
+kernel as version 0.2.1 (srcversion 4F219B17601CA61BD5E05DC). It has not been
+loaded on hardware yet. Hardware evidence for 0.2.0 is not evidence for v2.
+The regression harness compiles the actual patched probe callback, covers
+thread/module-pin failures and confirms that it detects the v1 resource leak.
+It also exercises module/built-in branches, sync/download paths and success.
+These mocks do not establish real kernel concurrency or other-device coverage.
+
+Both diffs apply without fuzz to mainline snapshot
+ ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+The mainline snapshot was inspected as source only, not compiled or booted.
+
+Feedback requested:
+- Should the USB length correction be represented through a USB quirk instead?
+- Is deferring runtime USB attach the preferred fix for the helper dependency
+  cycle, or should vendor helper loading happen before USB registration?
+- Is the narrow device match appropriate, given the shared runtime USB ID?
+
+Still pending: v2 hardware validation, broader disconnect/unload testing,
+cold boot with adapter power loss, repeated reboot, suspend/resume, sustained
+throughput, USB 2 and other adapters. Optional clm_blob/txcap_blob absence and
+the external-module taint are retained in the recorded boot messages.
+
+Reproduction, captures and evidence:
+ https://github.com/guedessoftware/brcmfmac-usb-fix
+
+No firmware is distributed. Preserve GPL-2.0-only in USB core and ISC in
+brcmfmac. Maintainers may prefer separate submission trees; these patches
+are presented together to explain the two sequential failures on this device.

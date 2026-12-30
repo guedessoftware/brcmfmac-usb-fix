@@ -1,5 +1,9 @@
 # Inicialização completa e carregamento automático
 
+A revisão seguinte está em [WCC-V2.md](WCC-V2.md): v2 / pacote 0.2.1 corrige
+a limpeza em falha de criação do thread e passou em 47 testes. O módulo ativo
+e as evidências de hardware abaixo continuam sendo v1 / pacote 0.2.0.
+
 ## Resultado atual: carregamento automático confirmado após reboot
 
 Em 2026-12-29, o host reiniciou às 19:34:15 com o kernel corrigido como padrão.

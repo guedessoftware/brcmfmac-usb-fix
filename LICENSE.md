@@ -5,7 +5,7 @@ Não há uma relicença global dos arquivos do Linux.
 | Material | Licença |
 |---|---|
 | `vendor/brcmfmac-usb.c` e alterações em `patches/0002-*` | ISC, copyright original Broadcom preservado |
-| Alterações em `patches/0003-*` | ISC, mantendo a licença e o copyright do arquivo original |
+| Alterações em `patches/0003-*` e cópia histórica em `patches/hardware-tested/` | ISC, mantendo a licença e o copyright do arquivo original |
 | `vendor/usb-core-config.c` e alterações em `patches/0001-*` | GPL-2.0-only, conforme o arquivo original |
 | Código novo em `module/`, `scripts/`, `tests/`, `packaging/`, Makefiles, documentação e CI | ISC |
 | Árvore completa obtida em `source/` | Licenças originais por arquivo e COPYING do Linux |

@@ -57,13 +57,12 @@ A exceção USB é limitada a VID/PID, revisão, velocidade e cabeçalho observa
 Os mantenedores podem preferir a infraestrutura de quirks em vez do helper
 local. A escolha não altera a evidência dos descritores completos reais.
 
-Na correção WCC, revisar a liberação de recursos se kthread_run falhar. Hoje
-o chamador retorna diretamente o erro do helper em vez de passar por fail,
-que libera bus e demais recursos. Os testes do helper cobrem referências de
-módulo e dispositivo, mas não a limpeza completa desse chamador. Corrigir e
-testar esse caminho antes de propor um patch final. Esse é um item de revisão
-do candidato, não uma falha observada na conexão ativa; o módulo instalado
-não foi alterado nesta avaliação.
+A revisão WCC v2 já corrige a liberação de recursos se a criação do thread ou
+referência de módulo falhar: o chamador usa seu caminho fail existente. O novo
+harness compila o callback real e detecta o vazamento da v1 arquivada. A suíte
+passou em 47 testes, e o módulo v2 foi compilado, assinado e auditado como 0.2.1.
+A instalação continua em 0.2.0, com evidência de reboot; v2 ainda não foi
+carregado no hardware. Veja [WCC-V2.md](WCC-V2.md).
 
 Revisar também desconexão concorrente, unload, compilação built-in, os caminhos
 assíncronos existentes e o alcance da solução sobre outras identidades.
@@ -77,8 +76,8 @@ tráfego sustentado. Testar USB 2 e um brcmfmac não afetado quando houver esse 
 
 ## Encaminhamento proposto
 
-1. Corrigir os caminhos de erro do candidato WCC e ampliar os testes de
-   regressão; o primeiro reboot com inicialização automática já foi validado.
+1. Validar v2 no hardware e ampliar os testes de regressão. A limpeza de erro
+   já foi corrigida e testada; o reboot registrado ainda corresponde à v1.
 2. Reproduzir e compilar nas árvores atuais dos mantenedores; verificar se já
    existe correção equivalente nessas árvores.
 3. Versionar reprodução, dumps filtrados e testes. Manter GPL-2.0-only no USB
@@ -94,7 +93,8 @@ tráfego sustentado. Testar USB 2 e um brcmfmac não afetado quando houver esse 
    acompanhar a entrega pelo Arch/Garuda. A integração upstream não modifica
    sozinha o kernel já instalado: a distribuição precisa entregar a atualização.
 
-Rascunhos locais, não enviados: `docs/upstream/usb-report.txt` e
+Rascunhos locais, não enviados: carta e patches em `docs/upstream/rfc-v2/`,
+além dos relatos iniciais `docs/upstream/usb-report.txt` e
 `docs/upstream/wcc-report.txt`. Não substituem os commits finais assinados.
 
 ## Referências oficiais consultadas

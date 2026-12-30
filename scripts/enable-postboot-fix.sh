@@ -11,6 +11,11 @@ fallback=/boot/initramfs-linux-zen-bcm43569-test-fallback.img
 mode=${1:---install}
 [[ $EUID -eq 0 ]] || { echo 'Execute este script com sudo no terminal.' >&2; exit 1; }
 [[ -d "/usr/lib/modules/$release" ]] || { echo 'Kernel de teste não instalado.' >&2; exit 1; }
+if [[ "$mode" == --candidate ]]; then
+    pkg="$root/dist/$pkgname-0.2.1-1-x86_64.pkg.tar.zst"
+    mode=--install
+    echo 'Selecionado candidato v2 (0.2.1); sua validação em hardware ainda está pendente.'
+fi
 case "$mode" in
     --install)
         [[ -f "$pkg" ]] || { echo "Pacote não encontrado: $pkg" >&2; exit 1; }
@@ -19,7 +24,7 @@ case "$mode" in
     --rollback)
         pacman -R "$pkgname"
         ;;
-    *) echo 'Uso: enable-postboot-fix.sh [--install|--rollback]' >&2; exit 2 ;;
+    *) echo 'Uso: enable-postboot-fix.sh [--install|--candidate|--rollback]' >&2; exit 2 ;;
 esac
 depmod -a "$release"
 selected=$(readlink -f "$(modinfo -k "$release" -n brcmfmac)")
