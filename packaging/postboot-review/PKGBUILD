@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: ISC
+pkgname=brcmfmac-bcm43569-test1
+pkgver=0.2.1
+pkgrel=1
+pkgdesc='BCM43569 WCC initialization candidate v2 with probe cleanup on startup failure'
+arch=('x86_64')
+license=('ISC')
+depends=('linux-zen-bcm43569-test=7.2.11.zen1.test1-1' 'kmod' 'dracut')
+options=('!strip' '!debug')
+
+package() {
+    local project=${BCM43569_PROJECT_ROOT:?Run the project packaging command}
+    local release=7.2.11-zen1-bcm43569-test1
+    local module="$project/build/postboot-review/module/brcmfmac.ko.zst"
+    [[ $(modinfo -F vermagic "$module") == "$release "* ]] || return 1
+    install -Dm644 "$module" "$pkgdir/usr/lib/modules/$release/updates/brcmfmac.ko.zst"
+    install -Dm644 "$project/LICENSES/ISC.txt" "$pkgdir/usr/share/licenses/$pkgname/ISC.txt"
+}

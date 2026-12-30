@@ -16,8 +16,12 @@ Other USB identities, built-in builds and the firmware-download path keep
 their current behaviour. This is not a PROBE_PREFER_ASYNCHRONOUS change:
 synchronous request_module is not permitted in generic async workers.
 
-Status: boot log confirms the failure; patched live loading still requires
-validation on hardware. No Signed-off-by supplied pending human review.
+If pinning the module or creating the thread fails, enter the existing
+probe cleanup path to release the already allocated bus and USB resources.
+
+Status: v1 initialized Wi-Fi after reload and automatic reboot on hardware.
+This v2 adds caller cleanup on deferred-start failure; it still needs its
+own hardware validation. No Signed-off-by supplied pending human review.
 
 ---
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c
@@ -89,14 +93,18 @@ diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c b/drivers/ne
  static int brcmf_usb_probe_cb(struct brcmf_usbdev_info *devinfo,
  			      enum brcmf_fwvendor fwvid)
  {
-@@ -1286,6 +1338,11 @@
+@@ -1286,6 +1338,15 @@
  		goto fail;
  
  	if (!brcmf_usb_dlneeded(devinfo)) {
 +#if IS_MODULE(CONFIG_BRCMFMAC)
 +		/* Let module_init finish before WCC loads this module as a dependency. */
-+		if (brcmf_usb_postboot_defer_needed(devinfo->usbdev))
-+			return brcmf_usb_defer_postboot(devinfo);
++		if (brcmf_usb_postboot_defer_needed(devinfo->usbdev)) {
++			ret = brcmf_usb_defer_postboot(devinfo);
++			if (ret)
++				goto fail;
++			return 0;
++		}
 +#endif
  		ret = brcmf_alloc(devinfo->dev, devinfo->settings);
  		if (ret)

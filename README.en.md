@@ -6,7 +6,7 @@ Hardware-tested investigation of a BCM43569/2 USB Wi-Fi adapter on Garuda
 Linux. The original kernel was `7.2.11-zen1-1-zen`; the isolated test kernel is
 `7.2.11-zen1-bcm43569-test1`. [Documentação em português](README.md).
 
-**Status:** USB enumeration, module reload, automatic initialization after one
+**Status for the recorded v1 module:** USB enumeration, module reload, automatic initialization after one
 reboot, NetworkManager connection, IPv4 and TX/RX traffic have been observed on
 one adapter. This is an experimental project with known review items, not an
 upstream-approved patch series or a generally validated replacement kernel.
@@ -45,18 +45,22 @@ Run the offline suite with Python 3.9+, a C compiler, make and patch:
 make test
 ```
 
-The 36 tests compile helpers extracted from the actual applied patches and
+The 47 tests compile helpers extracted from the actual applied patches and
 exercise real descriptor captures, scoping, truncated/malformed responses,
 thread reference lifetime, sysfs driver attribution and generated GRUB menus.
 Offline tests are not a substitute for hardware regression testing.
 
 ## Open review items
 
-The WCC candidate returns a thread-start error directly from its caller. That
-path must enter the caller's existing cleanup path to release all bus resources
-before a final upstream submission. Current helper tests cover its references,
-not all caller-owned allocations. Disconnect/unload concurrency and the final
-upstream design also require review. The installed test module is unchanged.
+The v2 WCC candidate now routes deferred-start failure through the caller's
+existing cleanup path. A compiled harness of the actual probe callback checks
+bus/USB cleanup and detects the historical v1 leak. The separate 0.2.1 module
+build passed; its hardware validation remains pending. The installed 0.2.0
+module and its reboot evidence remain unchanged. See [WCC-V2.md](docs/WCC-V2.md).
+Disconnect/unload concurrency, shared runtime-ID scoping and the final upstream
+design still require review. The previous hardware-tested patch is archived
+under `patches/hardware-tested/`; use `build-postboot-module.sh --candidate`
+to build v2 separately, or `--tested` to reproduce v1.
 
 Cold boot with adapter power loss, repeated reboot, suspend/resume, sustained
 throughput, USB 2, other adapters and built-in brcmfmac have not all been tested.
@@ -70,6 +74,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), the local RFC drafts under
 `docs/upstream/` and the [upstream assessment](docs/UPSTREAM.md).
 No patches or reports have been sent to the kernel mailing lists yet.
 USB and wireless maintainers review their respective changes separately.
+
+Local cover letter and two RFC patch drafts are in `docs/upstream/rfc-v2/`,
+with author placeholders and no DCO sign-off. They have not been sent.
 
 The build/install scripts target this exact Garuda test setup. They do not
 provide a portable DKMS fix for arbitrary kernels. Full kernels, compiled

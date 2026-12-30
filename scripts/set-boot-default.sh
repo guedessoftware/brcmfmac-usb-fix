@@ -21,10 +21,11 @@ for file in "/boot/$kernel" "/boot/$initrd" "/boot/$alternative" /boot/grub/grub
     [[ -s "$file" ]] || { echo "Arquivo ausente ou vazio: $file" >&2; exit 1; }
 done
 if [[ "$kernel" == vmlinuz-linux-zen-bcm43569-test ]]; then
-    [[ $(modinfo -k "$release" -F srcversion brcmfmac) == 22040D130FD68DE79F7EBEC ]] || {
-        echo 'O módulo corretivo esperado não está selecionado. Execute enable-postboot-fix.sh primeiro.' >&2
-        exit 1
-    }
+    case $(modinfo -k "$release" -F srcversion brcmfmac) in
+        22040D130FD68DE79F7EBEC|4F219B17601CA61BD5E05DC) ;;
+        *) echo 'O módulo corretivo esperado não está selecionado. Execute enable-postboot-fix.sh primeiro.' >&2
+           exit 1 ;;
+    esac
 fi
 umask 077
 state=/var/lib/brcmfmac-usb-fix

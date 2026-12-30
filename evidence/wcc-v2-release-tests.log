@@ -1,0 +1,53 @@
+python3 -m unittest discover -s tests -v
+test_all_truncated_responses_rejected (test_descriptors.DescriptorTests.test_all_truncated_responses_rejected) ... ok
+test_complete_real_ep0_response (test_descriptors.DescriptorTests.test_complete_real_ep0_response) ... ok
+test_complete_synthetic_response (test_descriptors.DescriptorTests.test_complete_synthetic_response) ... ok
+test_deterministic_malformed_input (test_descriptors.DescriptorTests.test_deterministic_malformed_input) ... ok
+test_do_not_guess_tx_address (test_descriptors.DescriptorTests.test_do_not_guess_tx_address) ... ok
+test_every_real_prefix_rejected_until_complete (test_descriptors.DescriptorTests.test_every_real_prefix_rejected_until_complete) ... ok
+test_header_mutations_untouched (test_descriptors.DescriptorTests.test_header_mutations_untouched) ... ok
+test_malformed_tail_rejected (test_descriptors.DescriptorTests.test_malformed_tail_rejected) ... ok
+test_observed_identity_requests_57 (test_descriptors.DescriptorTests.test_observed_identity_requests_57) ... ok
+test_other_devices_untouched (test_descriptors.DescriptorTests.test_other_devices_untouched) ... ok
+test_other_lengths_untouched (test_descriptors.DescriptorTests.test_other_lengths_untouched) ... ok
+test_parser_malformed_lengths (test_descriptors.DescriptorTests.test_parser_malformed_lengths) ... ok
+test_prefix_mutations_rejected (test_descriptors.DescriptorTests.test_prefix_mutations_rejected) ... ok
+test_real_capture_is_truncated (test_descriptors.DescriptorTests.test_real_capture_is_truncated) ... ok
+test_real_capture_removes_one_incomplete_companion_byte (test_descriptors.DescriptorTests.test_real_capture_removes_one_incomplete_companion_byte) ... ok
+test_real_control_read_consistency (test_descriptors.DescriptorTests.test_real_control_read_consistency) ... ok
+test_real_endpoints (test_descriptors.DescriptorTests.test_real_endpoints) ... ok
+test_short_header_guard (test_descriptors.DescriptorTests.test_short_header_guard) ... ok
+test_btrfs_paths_and_stock_alternative (test_grub.GrubPreferenceTests.test_btrfs_paths_and_stock_alternative) ... ok
+test_first_submenu_is_rejected (test_grub.GrubPreferenceTests.test_first_submenu_is_rejected) ... ok
+test_missing_matching_initrd_is_rejected (test_grub.GrubPreferenceTests.test_missing_matching_initrd_is_rejected) ... ok
+test_missing_stock_alternative_is_rejected (test_grub.GrubPreferenceTests.test_missing_stock_alternative_is_rejected) ... ok
+test_saved_or_nonzero_default_is_rejected (test_grub.GrubPreferenceTests.test_saved_or_nonzero_default_is_rejected) ... ok
+test_wrong_first_kernel_is_rejected (test_grub.GrubPreferenceTests.test_wrong_first_kernel_is_rejected) ... ok
+test_ambiguous_composite_device_is_not_guessed (test_live.LiveDriverTests.test_ambiguous_composite_device_is_not_guessed) ... ok
+test_direct_interface_parent (test_live.LiveDriverTests.test_direct_interface_parent) ... ok
+test_neighbouring_adapter_is_not_used (test_live.LiveDriverTests.test_neighbouring_adapter_is_not_used) ... ok
+test_unbound_or_removed_device (test_live.LiveDriverTests.test_unbound_or_removed_device) ... ok
+test_usb_device_parent_resolves_child_interface_driver (test_live.LiveDriverTests.test_usb_device_parent_resolves_child_interface_driver) ... ok
+test_allocation_failure_disconnect_lifetime (test_postboot.PostbootTests.test_allocation_failure_disconnect_lifetime) ... ok
+test_attach_failure_disconnect_lifetime (test_postboot.PostbootTests.test_attach_failure_disconnect_lifetime) ... ok
+test_going_module_is_not_pinned (test_postboot.PostbootTests.test_going_module_is_not_pinned) ... ok
+test_only_target_while_module_initializes (test_postboot.PostbootTests.test_only_target_while_module_initializes) ... ok
+test_success_disconnect_lifetime (test_postboot.PostbootTests.test_success_disconnect_lifetime) ... ok
+test_thread_start_failure_releases_references (test_postboot.PostbootTests.test_thread_start_failure_releases_references) ... ok
+test_builtin_download_path_stays_asynchronous (test_postboot.ProbeCleanupTests.test_builtin_download_path_stays_asynchronous) ... ok
+test_builtin_warm_path_stays_synchronous (test_postboot.ProbeCleanupTests.test_builtin_warm_path_stays_synchronous) ... ok
+test_deferred_success_retains_resources_until_worker_finishes (test_postboot.ProbeCleanupTests.test_deferred_success_retains_resources_until_worker_finishes) ... ok
+test_download_path_stays_asynchronous (test_postboot.ProbeCleanupTests.test_download_path_stays_asynchronous) ... ok
+test_download_request_error_uses_cleanup (test_postboot.ProbeCleanupTests.test_download_request_error_uses_cleanup) ... ok
+test_live_module_stays_synchronous (test_postboot.ProbeCleanupTests.test_live_module_stays_synchronous) ... ok
+test_module_pin_failure_cleans_caller_resources (test_postboot.ProbeCleanupTests.test_module_pin_failure_cleans_caller_resources) ... ok
+test_original_v1_caller_leak_is_detected (test_postboot.ProbeCleanupTests.test_original_v1_caller_leak_is_detected) ... ok
+test_other_device_stays_synchronous (test_postboot.ProbeCleanupTests.test_other_device_stays_synchronous) ... ok
+test_synchronous_alloc_error_uses_cleanup (test_postboot.ProbeCleanupTests.test_synchronous_alloc_error_uses_cleanup) ... ok
+test_synchronous_attach_error_uses_cleanup (test_postboot.ProbeCleanupTests.test_synchronous_attach_error_uses_cleanup) ... ok
+test_thread_creation_failure_cleans_caller_resources (test_postboot.ProbeCleanupTests.test_thread_creation_failure_cleans_caller_resources) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 0.433s
+
+OK

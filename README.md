@@ -7,7 +7,7 @@
 Correção **experimental**, ferramentas de diagnóstico e evidências para Broadcom
 BCM43569/2 no Garuda Linux, kernel `7.2.11-zen1-1-zen`.
 
-**Estado: correções USB e WCC confirmadas no hardware, incluindo carregamento
+**Estado: correção USB e WCC v1 confirmados no hardware, incluindo carregamento
 automático após reboot no kernel definido como padrão. O NetworkManager mostra
 wlan0 conectada, com IPv4 e tráfego TX/RX sem erros. Boot frio, suspensão e
 benchmark de throughput ainda não foram validados.**
@@ -15,9 +15,10 @@ O módulo-base do kernel de teste foi conferido contra o pacote original e está
 intacto. A atualização isolada usa apenas `updates/`
 do kernel de teste. Veja [o procedimento atual](docs/POSTBOOT.md).
 
-Antes da submissão definitiva, o candidato WCC precisa corrigir a limpeza de
-recursos quando a criação do thread falha e passar por revisão de concorrência.
-Veja [as pendências conhecidas](docs/UPSTREAM.md).
+A revisão WCC v2 corrige a limpeza de recursos se a criação do thread falhar.
+Ela passou em 47 testes e foi compilada separadamente como 0.2.1; o módulo ativo
+permanece 0.2.0, já validado no reboot. A v2 ainda precisa de validação em
+hardware e revisão de concorrência. Veja [WCC-V2.md](docs/WCC-V2.md).
 
 Para aplicar a atualização de aproximadamente 347 KiB e preparar o boot automático:
 
@@ -105,8 +106,8 @@ módulo diagnóstico e o remove automaticamente ao terminar. A falha de probe
 `-ENODEV` desse módulo é intencional: ele deixa a interface livre.
 
 O primeiro comando já foi executado no host e sua captura foi incorporada aos
-18 testes de descritores. Com os sete testes da inicialização WCC e cinco regressões do verificador
-de interfaces e seis do validador GRUB, a suíte atual tem 36 testes. O módulo diagnóstico é opcional. O kernel com a correção USB já
+18 testes de descritores. A suíte atual tem 47 testes, incluindo o callback completo do probe, o ciclo
+de vida do worker, o verificador de interfaces e o validador GRUB. O módulo diagnóstico é opcional. O kernel com a correção USB já
 foi iniciado e validado nessa etapa; a atualização WCC também foi carregada e a conexão Wi-Fi confirmada, conforme
 [POSTBOOT.md](docs/POSTBOOT.md).
 

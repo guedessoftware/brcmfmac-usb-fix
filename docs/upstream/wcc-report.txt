@@ -35,10 +35,12 @@ NetworkManager connected with IPv4 and zero interface TX/RX errors. Cold boot
 with loss of adapter power, suspend/resume and sustained throughput remain
 untested. No other adapter or built-in configuration was hardware-tested.
 
-This candidate is not a final submission. In particular, failure of kthread_run
-must reach the caller's resource-cleanup path; the local direct return does not
-establish that cleanup. The helper's reference-lifetime tests do not cover all
-caller-owned resources. Disconnect/unload races and scope also need review.
+The v2 candidate now routes module-pin and thread-start failures through the
+caller's existing cleanup path. A compiled harness of the actual callback
+verifies bus/USB cleanup and detects the v1 leak. All 47 offline tests passed,
+and an isolated W=1 module build was signed and packaged as 0.2.1. This v2 has
+not been loaded on hardware; the reboot evidence above belongs to 0.2.0.
+Disconnect/unload concurrency, scoping and further regression tests remain.
 
 The relevant usb.c matches mainline snapshot
 ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7 byte-for-byte, and fwvid.c still

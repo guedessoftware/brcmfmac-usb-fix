@@ -6,7 +6,8 @@ results, source inspection, unit tests and hypotheses in reports and patches.
 
 Start with [README.en.md](README.en.md) or the [Portuguese README](README.md).
 The current open review items are listed in the English README and
-[docs/UPSTREAM.md](docs/UPSTREAM.md), including the WCC thread-start cleanup path.
+[docs/UPSTREAM.md](docs/UPSTREAM.md), including the v2 hardware validation and concurrency review. The thread-start
+cleanup is corrected in v2, with regression coverage of the actual callback.
 
 ## Reports
 
